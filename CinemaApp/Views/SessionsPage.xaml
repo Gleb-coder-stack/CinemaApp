@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:CinemaApp.ViewModels"
+             x:Class="CinemaApp.Views.SessionsPage"
+             Title="Сеансы"
+             x:DataType="viewmodels:SessionsViewModel">
+
+    <ContentPage.BindingContext>
+        <viewmodels:SessionsViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Добавить" Command="{Binding AddSessionCommand}" />
+        <ToolbarItem Text="Обновить" Command="{Binding LoadSessionsCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <RefreshView IsRefreshing="{Binding IsBusy}"
+                 Command="{Binding LoadSessionsCommand}">
+
+        <StackLayout>
+
+            <!-- Простой заголовок -->
+            <Label Text="Список сеансов"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10" />
+
+            <!-- Список сеансов -->
+            <CollectionView ItemsSource="{Binding Sessions}"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10" Padding="15" CornerRadius="10">
+                            <Grid ColumnDefinitions="*, Auto"
+                                  RowDefinitions="Auto, Auto, Auto, Auto">
+
+                                <Label Grid.Column="0" Grid.Row="0"
+                                       Text="{Binding Movie.MovieTitle}"
+                                       FontSize="16"
+                                       FontAttributes="Bold" />
+
+                                <Label Grid.Column="0" Grid.Row="1"
+                                       Text="{Binding DataSession, StringFormat='Дата: {0}'}"
+                                       FontSize="14" />
+
+                                <Label Grid.Column="0" Grid.Row="2">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Время: " />
+                                            <Span Text="{Binding Start}" />
+                                            <Span Text=" - " />
+                                            <Span Text="{Binding Final}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label Grid.Column="0" Grid.Row="3"
+                                       Text="{Binding Hall, StringFormat='Зал: {0}'}"
+                                       FontSize="14" />
+
+                                <HorizontalStackLayout Grid.Column="1" Grid.RowSpan="4"
+                                                       Spacing="5"
+                                                       VerticalOptions="Center">
+
+                                    <Button Text="✏️"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SessionsViewModel}}, Path=EditSessionCommand}"
+                                            CommandParameter="{Binding}"
+                                            Padding="10,5"
+                                            BackgroundColor="#FF9800"
+                                            TextColor="White" />
+
+                                    <Button Text="🗑️"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SessionsViewModel}}, Path=DeleteSessionCommand}"
+                                            CommandParameter="{Binding}"
+                                            Padding="10,5"
+                                            BackgroundColor="#F44336"
+                                            TextColor="White" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </StackLayout>
+
+    </RefreshView>
+
+</ContentPage>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CinemaApp.Views.TicketsPage"
+             Title="Билеты">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Добавить" Clicked="OnAddTicketClicked" />
+        <ToolbarItem Text="Обновить" Clicked="OnLoadTicketsClicked" />
+    </ContentPage.ToolbarItems>
+
+    <StackLayout>
+        <Label Text="Билеты"
+               FontSize="24"
+               HorizontalOptions="Center"
+               Margin="0,20" />
+
+        <!-- Убрали кнопки из XAML, так как добавили в ToolbarItems -->
+
+        <CollectionView x:Name="TicketsCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10" Padding="15" CornerRadius="10">
+                        <Grid ColumnDefinitions="*, Auto"
+                              RowDefinitions="Auto, Auto, Auto">
+
+                            <Label Grid.Column="0" Grid.Row="0"
+                                   FontSize="16"
+                                   FontAttributes="Bold">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Session.Movie.MovieTitle}" />
+                                        <Span Text=" - " />
+                                        <Span Text="{Binding Session.DataSession}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Grid.Column="0" Grid.Row="1"
+                                   FontSize="14">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Ряд: " />
+                                        <Span Text="{Binding Row}" />
+                                        <Span Text=", Место: " />
+                                        <Span Text="{Binding Place}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Grid.Column="0" Grid.Row="2"
+                                   FontSize="14">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Category}" />
+                                        <Span Text=" - " />
+                                        <Span Text="{Binding Price, StringFormat='{0:F2} руб.'}" />
+                                        <Span Text=" - " />
+                                        <Span Text="{Binding Sold}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <HorizontalStackLayout Grid.Column="1" Grid.RowSpan="3"
+                                                   Spacing="5"
+                                                   VerticalOptions="Center">
+
+                                <Button Text="💰"
+                                        Clicked="OnSellTicketClicked"
+                                        Padding="10,5"
+                                        BackgroundColor="#4CAF50"
+                                        TextColor="White" />
+
+                                <Button Text="✏️"
+                                        Clicked="OnEditTicketClicked"
+                                        Padding="10,5"
+                                        BackgroundColor="#FF9800"
+                                        TextColor="White" />
+
+                                <Button Text="🗑️"
+                                        Clicked="OnDeleteTicketClicked"
+                                        Padding="10,5"
+                                        BackgroundColor="#F44336"
+                                        TextColor="White" />
+                            </HorizontalStackLayout>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+
+</ContentPage>

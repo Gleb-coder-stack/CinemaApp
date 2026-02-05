@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="CinemaApp.MainPage"
+            xmlns:local="clr-namespace:CinemaApp.Views"
+            Title="Кинотеатр">
+
+    <local:MoviesPage Title="Фильмы" IconImageSource="movie.png" />
+    <local:SessionsPage Title="Сеансы" IconImageSource="calendar.png" />
+    <local:TicketsPage Title="Билеты" IconImageSource="ticket.png" />
+
+</TabbedPage>
